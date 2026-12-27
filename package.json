@@ -1,0 +1,16 @@
+{
+  "name": "sareeflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SareeFlow — saree shop management and customer catalogue platform",
+  "scripts": {
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start:api": "npm --prefix backend run start",
+    "start:web": "npm --prefix frontend run start",
+    "db:push": "npm --prefix backend run db:push",
+    "db:generate": "npm --prefix backend run db:generate",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+  }
+}

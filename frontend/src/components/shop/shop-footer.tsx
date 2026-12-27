@@ -1,0 +1,112 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { MapPin, Phone, Mail } from 'lucide-react';
+import { BrandMark } from '@/components/brand';
+import { api } from '@/lib/api';
+import { whatsappLink } from '@/lib/format';
+import type { Shop } from '@/lib/types';
+
+export function ShopFooter() {
+  const [shop, setShop] = useState<Shop | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    api<{ shop: Shop }>('/public/shop')
+      .then((d) => active && setShop(d.shop))
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const name = shop?.shopName || 'SareeFlow';
+
+  return (
+    <footer className="mt-auto bg-brand-900 text-brand-100">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <BrandMark light />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-200/90">
+            {shop?.tagline && <span>{shop.tagline}. </span>}
+            Browse our collection online, then message us on WhatsApp to confirm availability.
+          </p>
+          {shop?.whatsappNumber && (
+            <a
+              href={whatsappLink(shop.whatsappNumber, `Namaste ${name}! I have a question about your sarees.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-whatsapp mt-5"
+            >
+              Chat on WhatsApp
+            </a>
+          )}
+        </div>
+
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">Explore</h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <Link href="/" className="transition hover:text-white">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalogue" className="transition hover:text-white">
+                Saree collection
+              </Link>
+            </li>
+            <li>
+              <Link href="/enquiry" className="transition hover:text-white">
+                Enquiry cart
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="transition hover:text-white">
+                Contact & directions
+              </Link>
+            </li>
+            <li>
+              <Link href="/login" className="text-brand-300 transition hover:text-white">
+                Shop owner login
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">Visit our shop</h3>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li className="flex items-start gap-2.5">
+              <MapPin size={16} className="mt-0.5 shrink-0 text-brand-300" />
+              <span className="leading-relaxed">{shop?.address || 'Shop address will be updated soon.'}</span>
+            </li>
+            {shop?.contactPhone && (
+              <li className="flex items-center gap-2.5">
+                <Phone size={16} className="shrink-0 text-brand-300" />
+                <a href={`tel:${shop.contactPhone.replace(/\s/g, '')}`} className="hover:text-white">
+                  {shop.contactPhone}
+                </a>
+              </li>
+            )}
+            {shop?.email && (
+              <li className="flex items-center gap-2.5">
+                <Mail size={16} className="shrink-0 text-brand-300" />
+                <a href={`mailto:${shop.email}`} className="hover:text-white">
+                  {shop.email}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-[calc(6rem_+_env(safe-area-inset-bottom))] pt-5 text-xs text-brand-300 sm:flex-row sm:px-6 md:pb-5 lg:px-8">
+          <p>© {new Date().getFullYear()} {name}. All rights reserved.</p>
+          <p>Enquiries are confirmed personally on WhatsApp or by phone. No online payment is collected.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
