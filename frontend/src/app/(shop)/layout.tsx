@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const [shop, image] = await Promise.all([getShopInfo(), getShareImage()]);
   const shopName = shopDisplayName(shop);
   const tagline = shop?.tagline?.trim();
-  const title = `${shopName} — ${tagline || 'Timeless Sarees for Every Moment'}`;
+  const title = `${shopName} — ${tagline || 'Timeless Sarees, Woven for Every Moment'}`;
   const description = shopDescription(shop);
 
   return {

@@ -67,7 +67,7 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
             </p>
             <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row lg:justify-start">
               <Link href="/catalogue" className="btn-primary btn-lg">
-                Explore the collection <ArrowRight size={18} />
+                Explore the saree collection <ArrowRight size={18} />
               </Link>
               {waNumber ? (
                 <a href={waHeroLink} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-lg">
@@ -184,6 +184,35 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
         </div>
       </section>
 
+      {/* About our collection */}
+      <section className="mx-auto max-w-4xl px-4 pt-14 sm:px-6 lg:px-8">
+        <p className="section-label">About our sarees</p>
+        <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          About our saree collection
+        </h2>
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+          {shopName} is a family-run saree shop where every saree is chosen by hand for its fabric, colour and finish.
+          Our collection brings together timeless sarees that are woven for every moment, from simple daily wear to
+          weddings, festivals and family celebrations.
+        </p>
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+          Every saree in the online collection is part of our real shop stock, and each photo shows the actual colour
+          and design you can buy. We add new arrivals regularly, so it is worth checking the collection again before
+          your next function or festival.
+        </p>
+        <h3 className="mt-8 text-base font-bold text-ink">What you will find in our saree collection</h3>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-slate-600">
+          <li>Sarees in different fabrics, including silk, cotton, georgette and chiffon, for every season and occasion.</li>
+          <li>A wide choice of colours and designs, from classic traditional patterns to light and modern prints.</li>
+          <li>Clear prices for every colour on each saree page, so you can plan your budget before you enquire.</li>
+          <li>Personal help on WhatsApp or by phone, because our family confirms every enquiry by hand.</li>
+        </ul>
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+          If you are not sure which saree suits an occasion, tell us the function, your budget and the colours you
+          like. We will suggest a few options from our current stock and share real photos with you on WhatsApp.
+        </p>
+      </section>
+
       {/* Featured */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="flex items-end justify-between gap-4">
@@ -192,7 +221,7 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Featured sarees</h2>
           </div>
           <Link href="/catalogue" className="btn-ghost btn-sm hidden sm:inline-flex">
-            View all <ArrowRight size={15} />
+            View all featured sarees <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -209,7 +238,7 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
             description="Our newest picks will appear here as soon as they are added to the catalogue."
             action={
               <Link href="/catalogue" className="btn-primary">
-                Browse the collection
+                Browse all sarees
               </Link>
             }
           />
@@ -264,7 +293,7 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
               <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">New arrivals</h2>
             </div>
             <Link href="/catalogue" className="btn-ghost btn-sm">
-              View all <ArrowRight size={15} />
+              View all new arrivals <ArrowRight size={15} />
             </Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
@@ -290,7 +319,7 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
           </p>
           <div className="relative mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/catalogue" className="btn btn-lg bg-white text-brand-800 hover:bg-brand-50">
-              Browse sarees
+              See the saree collection
             </Link>
             {waNumber && (
               <a href={waHeroLink} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-lg">
@@ -308,8 +337,9 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
             <p className="section-label">Visit our shop</p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">{shopName}</h2>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
-              We are a family-run saree boutique. Come in to feel the fabrics, or call us and we will help you pick
-              the right saree.
+              We are a family-run saree boutique, and we enjoy helping every customer find a saree that suits the
+              occasion, the budget and the personal style. Come in to feel the fabrics in natural light, or call us
+              during shop hours and we will guide you through the latest arrivals.
             </p>
             <div className="mt-6 space-y-3 text-sm">
               <div className="flex items-start gap-3">
@@ -359,6 +389,62 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
             <p className="absolute bottom-5 left-5 right-5 font-display text-xl font-semibold text-white">
               “Every saree has a story. Let us help you find yours.”
             </p>
+          </div>
+        </div>
+      </section>
+      {/* Saree care and FAQs */}
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <p className="section-label">Helpful tips</p>
+        <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          Saree care tips that keep your saree fresh
+        </h2>
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+          A saree stays beautiful for many years when it is cleaned, folded and stored with care. These simple habits
+          protect the colour, the zari work and the fabric from damage.
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-slate-600">
+          <li>Dry clean silk and heavy work sarees, and wash cotton sarees gently by hand with a mild liquid detergent.</li>
+          <li>Fold your saree along a soft cotton cloth and keep it away from direct sunlight and damp walls.</li>
+          <li>Change the fold line every few months so that embroidery and zari do not crack along the same crease.</li>
+          <li>Air your sarees in the shade for a few hours before a festival, and iron on low heat with a thin cloth on top.</li>
+        </ul>
+
+        <div className="mt-14">
+          <p className="section-label">Common questions</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Saree questions, answered</h2>
+          <div className="mt-6 space-y-6">
+            <div>
+              <h3 className="text-base font-bold text-ink">How do I know the price of a saree?</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
+                Each saree page shows the selling price for every colour, and our shop owner updates these prices
+                directly. If you need help with the total amount for a family order, send your list to us on WhatsApp
+                and we will confirm the exact price.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-ink">Does adding a saree to my enquiry cart reserve it?</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
+                No, an enquiry cart only saves your list so you can send it to us easily, and it does not block the
+                stock. Our shop stock changes every day, so we confirm availability with you on WhatsApp or by phone
+                before we record any sale.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-ink">How do I send an enquiry for more than one saree?</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
+                Open the saree collection, tap add to enquiry cart on every saree you like, and open the enquiry cart
+                page when your list is ready. Press the WhatsApp button there and we will receive all the names,
+                colours, quantities and prices in one clear message.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-ink">Can I visit the shop and see the sarees in person?</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
+                Yes, you are always welcome to visit our shop, see the full collection and feel the fabrics in person.
+                Call or message us before you come, and we will keep your selected sarees ready so your visit is quick
+                and easy.
+              </p>
+            </div>
           </div>
         </div>
       </section>

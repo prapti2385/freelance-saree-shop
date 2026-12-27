@@ -1,11 +1,16 @@
 import Link from 'next/link';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Share2 } from 'lucide-react';
 import { BrandMark } from '@/components/brand';
 import { whatsappLink } from '@/lib/format';
+import { getSiteUrl } from '@/lib/seo';
 import type { Shop } from '@/lib/types';
 
 export function ShopFooter({ shop }: { shop: Shop | null }) {
   const name = shop?.shopName || 'SareeFlow';
+  const shareUrl = `${getSiteUrl()}/`;
+  const shareText = `${name} — saree collection`;
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedText = encodeURIComponent(`${shareText}. Browse real photos and prices, and enquire on WhatsApp.`);
 
   return (
     <footer className="mt-auto bg-brand-900 text-brand-100">
@@ -26,6 +31,35 @@ export function ShopFooter({ shop }: { shop: Shop | null }) {
               Chat on WhatsApp
             </a>
           )}
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-brand-300">
+            <span className="inline-flex items-center gap-1.5">
+              <Share2 size={14} /> Share this shop:
+            </span>
+            <a
+              href={`https://wa.me/?text=${encodedText}%20${encodedUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 transition hover:text-white hover:underline"
+            >
+              WhatsApp
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 transition hover:text-white hover:underline"
+            >
+              Facebook
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 transition hover:text-white hover:underline"
+            >
+              X (Twitter)
+            </a>
+          </div>
         </div>
 
         <div>
