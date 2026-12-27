@@ -1,26 +1,10 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { BrandMark } from '@/components/brand';
-import { api } from '@/lib/api';
 import { whatsappLink } from '@/lib/format';
 import type { Shop } from '@/lib/types';
 
-export function ShopFooter() {
-  const [shop, setShop] = useState<Shop | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    api<{ shop: Shop }>('/public/shop')
-      .then((d) => active && setShop(d.shop))
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, []);
-
+export function ShopFooter({ shop }: { shop: Shop | null }) {
   const name = shop?.shopName || 'SareeFlow';
 
   return (

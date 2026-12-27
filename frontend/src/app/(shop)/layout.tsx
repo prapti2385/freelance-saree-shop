@@ -11,15 +11,15 @@ import {
   storeJsonLd,
 } from '@/lib/seo';
 
-// Public pages read the shop details and sarees at request time, so changes in
-// the shop manager appear in titles, descriptions and structured data at once.
-export const dynamic = 'force-dynamic';
+// Public pages are cached for 60 seconds. They open fast and still pick up shop
+// changes (new sarees, prices, shop details) within one minute.
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [shop, image] = await Promise.all([getShopInfo(), getShareImage()]);
   const shopName = shopDisplayName(shop);
   const tagline = shop?.tagline?.trim();
-  const title = `${shopName} — ${tagline || 'Saree Collection'}`;
+  const title = `${shopName} — ${tagline || 'Timeless Sarees for Every Moment'}`;
   const description = shopDescription(shop);
 
   return {
@@ -57,8 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
-  const shop = await getShopInfo();
-  const image = await getShareImage();
+  const [shop, image] = await Promise.all([getShopInfo(), getShareImage()]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -66,10 +65,10 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(storeJsonLd(shop, image)) }}
       />
-      <ShopHeader />
+      <ShopHeader shop={shop} />
       <main className="flex-1">{children}</main>
-      <ShopFooter />
-      <MobileActionBar />
+      <ShopFooter shop={shop} />
+      <MobileActionBar shop={shop} />
     </div>
   );
 }

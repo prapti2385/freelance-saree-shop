@@ -9,8 +9,6 @@ import {
   shopDisplayName,
 } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
-
 interface ProductLayoutProps {
   children: React.ReactNode;
   params: { id: string };

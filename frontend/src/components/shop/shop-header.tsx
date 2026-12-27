@@ -10,31 +10,24 @@ import { api } from '@/lib/api';
 import { whatsappLink } from '@/lib/format';
 import type { Shop } from '@/lib/types';
 
+interface ShopHeaderProps {
+  shop: Shop | null;
+}
+
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/catalogue', label: 'Collection' },
   { href: '/contact', label: 'Visit us' },
 ];
 
-export function ShopHeader() {
+export function ShopHeader({ shop }: ShopHeaderProps) {
   const pathname = usePathname();
   const { count, ready } = useCart();
   const [open, setOpen] = useState(false);
-  const [shop, setShop] = useState<Shop | null>(null);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    let active = true;
-    api<{ shop: Shop }>('/public/shop')
-      .then((d) => active && setShop(d.shop))
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 

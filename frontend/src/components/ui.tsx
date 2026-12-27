@@ -63,19 +63,22 @@ export function EmptyState({
   description,
   action,
   className,
+  titleTag = 'h3',
 }: {
   icon: LucideIcon;
   title: string;
   description?: string;
   action?: ReactNode;
   className?: string;
+  titleTag?: 'h1' | 'h2' | 'h3';
 }) {
+  const TitleTag = titleTag;
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
       <div className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-400 ring-1 ring-brand-100">
         <Icon size={26} />
       </div>
-      <h3 className="text-base font-semibold text-ink">{title}</h3>
+      <TitleTag className="text-base font-semibold text-ink">{title}</TitleTag>
       {description && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-slate-500">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>

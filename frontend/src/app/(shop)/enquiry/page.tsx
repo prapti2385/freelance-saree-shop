@@ -57,6 +57,7 @@ export default function EnquiryPage() {
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <EmptyState
           icon={ShoppingBag}
+          titleTag="h1"
           title="Your enquiry cart is empty"
           description="Browse the collection and add sarees you like. Then send us the list on WhatsApp and we will confirm availability."
           action={

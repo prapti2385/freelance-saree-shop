@@ -7,15 +7,13 @@ import {
   shopDescription,
 } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata(): Promise<Metadata> {
   const [shop, image] = await Promise.all([getShopInfo(), getShareImage()]);
   const shopName = shopDisplayName(shop);
-  const title = 'Visit Us & Contact';
+  const title = 'Visit Our Shop & Contact';
   const contactLine = [
-    `Contact ${shopName}.`,
-    shop?.address?.trim() ? `Visit us at ${shop.address.trim()}.` : '',
+    `${shopName} — visit our shop or contact us for sarees.`,
+    shop?.address?.trim() ? `Our shop address: ${shop.address.trim()}.` : '',
     shop?.contactPhone?.trim() ? `Call ${shop.contactPhone.trim()}.` : '',
     shop?.whatsappNumber?.trim() ? 'Message us on WhatsApp for price and availability.' : '',
   ]

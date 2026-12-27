@@ -2,28 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { Home, LayoutGrid, MessageCircle, Phone, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/components/providers';
-import { api } from '@/lib/api';
 import { whatsappLink } from '@/lib/format';
 import type { Shop } from '@/lib/types';
 
 /** Simple bottom shortcuts for phones: Home, Sarees, Enquiry cart and WhatsApp/Call. */
-export function MobileActionBar() {
+export function MobileActionBar({ shop }: { shop: Shop | null }) {
   const pathname = usePathname();
   const { count, ready } = useCart();
-  const [shop, setShop] = useState<Shop | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    api<{ shop: Shop }>('/public/shop')
-      .then((d) => active && setShop(d.shop))
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   const cell =

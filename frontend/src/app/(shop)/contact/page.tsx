@@ -1,37 +1,13 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { api } from '@/lib/api';
 import { whatsappLink } from '@/lib/format';
-import type { Paged, PublicProduct, Shop } from '@/lib/types';
-import { Skeleton } from '@/components/ui';
+import { getPublicProducts, getShopInfo, shopDisplayName } from '@/lib/seo';
 
-export default function ContactPage() {
-  const [shop, setShop] = useState<Shop | null>(null);
-  const [bannerImage, setBannerImage] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+export default async function ContactPage() {
+  const [shop, list] = await Promise.all([getShopInfo(), getPublicProducts('?limit=4&sort=newest')]);
+  const bannerImage = list?.items.find((p) => p.images[0]?.url)?.images[0]?.url ?? null;
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([
-      api<{ shop: Shop }>('/public/shop'),
-      api<Paged<PublicProduct>>('/public/products?limit=4').catch(() => null),
-    ])
-      .then(([shopRes, productsRes]) => {
-        if (!active) return;
-        setShop(shopRes.shop);
-        setBannerImage(productsRes?.items.find((p) => p.images[0]?.url)?.images[0]?.url ?? null);
-      })
-      .catch(() => undefined)
-      .finally(() => active && setLoading(false));
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const shopName = shop?.shopName || 'SareeFlow';
+  const shopName = shopDisplayName(shop);
   const waNumber = shop?.whatsappNumber || '';
   const phone = shop?.contactPhone || '';
 
@@ -42,8 +18,8 @@ export default function ContactPage() {
           <p className="section-label">We would love to help</p>
           <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Visit our shop</h1>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-slate-600">
-            Come in to see the full collection, or reach us on WhatsApp or phone. We reply personally during shop
-            hours.
+            Visit our shop to see the full collection, or contact us on WhatsApp or phone. We reply personally during
+            shop hours.
           </p>
         </div>
       </section>
@@ -56,14 +32,7 @@ export default function ContactPage() {
               <MapPin size={20} />
             </span>
             <h2 className="mt-4 text-base font-bold text-ink">{shopName}</h2>
-            {loading ? (
-              <>
-                <Skeleton className="mt-2 h-4 w-full" />
-                <Skeleton className="mt-2 h-4 w-2/3" />
-              </>
-            ) : (
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{shop?.address || 'Our full address will be updated soon.'}</p>
-            )}
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{shop?.address || 'Our full address will be updated soon.'}</p>
             {shop?.address && (
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.address)}`}

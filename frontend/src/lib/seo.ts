@@ -30,7 +30,8 @@ export function absoluteUrl(path: string): string {
 async function serverApiGet<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${getApiUrl()}/api${path}`, {
-      cache: 'no-store',
+      // Keep server data for 60 seconds so pages open fast and stay fresh.
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
@@ -51,10 +52,17 @@ export const getPublicProduct = cache(async (id: string): Promise<PublicProduct 
   return data?.product ?? null;
 });
 
+/** Public saree list from the API, used by server-rendered pages. */
+export const getPublicProducts = cache(async (query: string): Promise<Paged<PublicProduct> | null> => {
+  return serverApiGet<Paged<PublicProduct>>(`/public/products${query}`);
+});
+
 /** First published saree photo, used as the default sharing image. */
 export const getShareImage = cache(async (): Promise<string | null> => {
-  const featured = await serverApiGet<Paged<PublicProduct>>('/public/products?featured=true&limit=1');
-  const latest = featured?.items[0] ? null : await serverApiGet<Paged<PublicProduct>>('/public/products?limit=1');
+  const [featured, latest] = await Promise.all([
+    serverApiGet<Paged<PublicProduct>>('/public/products?featured=true&limit=1'),
+    serverApiGet<Paged<PublicProduct>>('/public/products?limit=1'),
+  ]);
   const url = (featured?.items[0] ?? latest?.items[0])?.images[0]?.url;
   return url ? absoluteUrl(url) : null;
 });
@@ -86,8 +94,8 @@ export function shopDescription(shop: Shop | null): string {
   const tagline = shop?.tagline?.trim();
   const address = shop?.address?.trim();
   const intro = tagline
-    ? `${name} — ${tagline}. Browse our saree collection, see real photos and prices, and enquire easily on WhatsApp.`
-    : `${name} saree collection. Browse real photos and prices, and send your enquiry on WhatsApp. We confirm everything personally.`;
+    ? `${name} — ${tagline}. Browse timeless sarees, see real photos and prices, and enquire easily on WhatsApp.`
+    : `${name} brings you timeless sarees, woven for every moment. Browse real photos and prices and message us on WhatsApp.`;
   return clampText(address ? `${intro} Visit us at ${address}.` : intro, 160);
 }
 
