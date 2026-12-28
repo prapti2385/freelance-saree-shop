@@ -235,11 +235,12 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
   return (
     <div className="bg-white">
       {/* Page header */}
-      <section className="border-b border-brand-100 bg-gradient-to-b from-brand-50 to-white">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pb-14 lg:pt-14">
+      <section className="relative overflow-hidden border-b border-brand-200/70 bg-brand-50">
+        <div aria-hidden className="weave-blue pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pb-12 lg:pt-14">
           <p className="section-label">Our collection</p>
-          <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">The saree collection</h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-600">
+          <h1 className="mt-2 font-display text-4xl font-normal tracking-tight text-ink sm:text-5xl">The saree collection</h1>
+          <p className="mt-3 max-w-xl text-[15.5px] leading-[1.8] text-slate-600">
             The saree collection at {shopName} shows every saree in our shop. Found something you like? Add it to your
             enquiry cart and send us the list on WhatsApp.
           </p>
@@ -250,7 +251,7 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, colour, fabric or design…"
-              className="input !min-h-[52px] !rounded-2xl pl-11 pr-11 text-base shadow-soft"
+              className="input !min-h-[52px] !rounded-none !border-brand-300 pl-11 pr-11 text-base shadow-none"
               aria-label="Search sarees"
             />
             {search && (
@@ -258,7 +259,7 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+                className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center text-slate-400 hover:text-brand-800"
               >
                 <X size={16} />
               </button>
@@ -270,9 +271,9 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
       <div className="mx-auto flex max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:px-8">
         {/* Desktop filter sidebar */}
         <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-brand-100 bg-white p-5 shadow-soft">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-ink">Filters</h2>
+          <div className="sticky top-24 border border-brand-200 bg-white p-5">
+            <div className="mb-4 flex items-center justify-between border-b border-brand-200 pb-3">
+              <h2 className="font-display text-xl font-normal text-ink">Filters</h2>
               {activeCount > 0 && (
                 <span className="badge bg-brand-700 text-white">{activeCount}</span>
               )}
@@ -338,10 +339,10 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
           {error ? (
             <ErrorState message={error} onRetry={() => void load()} />
           ) : loading && !data ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:gap-x-7 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i}>
-                  <Skeleton className="aspect-[3/4] w-full rounded-2xl" />
+                  <Skeleton className="aspect-[3/4] w-full rounded-none" />
                   <Skeleton className="mt-3 h-3 w-16" />
                   <Skeleton className="mt-2 h-4 w-3/4" />
                   <Skeleton className="mt-2 h-4 w-20" />
@@ -350,7 +351,7 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
             </div>
           ) : data && data.items.length > 0 ? (
             <>
-              <div className={cn('grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:grid-cols-4', loading && 'opacity-60 transition-opacity')}>
+              <div className={cn('grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:gap-x-7 xl:grid-cols-4', loading && 'opacity-60 transition-opacity')}>
                 {data.items.map((p) => (
                   <ShopProductCard key={p.id} product={p} />
                 ))}

@@ -110,7 +110,7 @@ export function ProductDetailView({
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* Gallery */}
           <div>
-            <div className="relative overflow-hidden rounded-3xl bg-brand-50 shadow-soft ring-1 ring-brand-100/70">
+            <div className="relative overflow-hidden border border-brand-200 bg-brand-50">
               <button
                 type="button"
                 onClick={() => cover && setLightbox(true)}
@@ -119,13 +119,13 @@ export function ProductDetailView({
               >
                 <ProductImage src={cover} alt={`${product.name} — ${selectedVariant?.colour ?? ''}`} className="aspect-[4/5] w-full" />
               </button>
-              {product.featured && <span className="badge absolute left-4 top-4 bg-white/95 text-brand-800 shadow-sm">Featured</span>}
+              {product.featured && <span className="badge absolute left-0 top-4 bg-white px-3 py-1.5 text-brand-800 shadow-sm">Featured</span>}
               {images.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={() => stepImage(-1)}
-                    className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-800 shadow-soft transition hover:bg-white"
+                    className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-brand-200 bg-white text-brand-800 transition hover:border-brand-600"
                     aria-label="Previous image"
                   >
                     <ChevronLeft size={20} />
@@ -133,12 +133,12 @@ export function ProductDetailView({
                   <button
                     type="button"
                     onClick={() => stepImage(1)}
-                    className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-800 shadow-soft transition hover:bg-white"
+                    className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-brand-200 bg-white text-brand-800 transition hover:border-brand-600"
                     aria-label="Next image"
                   >
                     <ChevronRight size={20} />
                   </button>
-                  <span className="absolute bottom-4 right-4 rounded-full bg-brand-950/60 px-2.5 py-1 text-[11px] font-semibold text-white">
+                  <span className="absolute bottom-4 right-4 bg-brand-950/75 px-2.5 py-1 text-[11px] font-semibold text-white">
                     {mainImage + 1} / {images.length}
                   </span>
                 </>
@@ -153,7 +153,7 @@ export function ProductDetailView({
                     type="button"
                     onClick={() => setMainImage(index)}
                     className={cn(
-                      'h-24 w-[76px] shrink-0 overflow-hidden rounded-xl bg-brand-50 ring-2 ring-offset-2 transition sm:h-28 sm:w-[90px]',
+                      'h-24 w-[76px] shrink-0 overflow-hidden border border-brand-200 bg-brand-50 ring-2 ring-offset-2 transition sm:h-28 sm:w-[90px]',
                       index === mainImage ? 'ring-brand-600' : 'ring-transparent hover:ring-brand-200',
                     )}
                     aria-label={`View image ${index + 1}`}
@@ -169,7 +169,7 @@ export function ProductDetailView({
           {/* Details */}
           <div className="lg:pt-2">
             {product.category && <p className="section-label">{product.category}</p>}
-            <h1 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-normal leading-[1.1] tracking-tight text-ink sm:text-[40px]">
               {product.name}
             </h1>
             {(product.design || product.fabric) && (
@@ -177,7 +177,7 @@ export function ProductDetailView({
             )}
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <p className="text-3xl font-bold text-brand-800">{formatINR(selectedVariant?.sellingPrice ?? product.minPrice)}</p>
+              <p className="font-display text-4xl font-medium text-ink">{formatINR(selectedVariant?.sellingPrice ?? product.minPrice)}</p>
               {product.maxPrice > product.minPrice && (
                 <span className="text-sm text-slate-500">Range: {priceRange(product)}</span>
               )}
@@ -225,13 +225,13 @@ export function ProductDetailView({
 
             {product.description && (
               <div className="mt-7">
-                <h2 className="text-sm font-bold text-ink">About this saree</h2>
-                <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-slate-600">{product.description}</p>
+                <h2 className="border-t border-brand-200 pt-5 font-display text-xl font-normal text-ink">About this saree</h2>
+                <p className="mt-2 whitespace-pre-line text-[15px] leading-[1.8] text-slate-600">{product.description}</p>
               </div>
             )}
 
             {/* Spec table */}
-            <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-100 bg-slate-100 text-sm">
+            <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden border border-brand-200 bg-brand-200 text-sm">
               {specs.map(([label, value], index) => (
                 <div
                   key={label}
@@ -240,7 +240,7 @@ export function ProductDetailView({
                     specs.length % 2 === 1 && index === specs.length - 1 && 'col-span-2',
                   )}
                 >
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{label}</dt>
+                  <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-500">{label}</dt>
                   <dd className="mt-0.5 font-medium text-ink">{value}</dd>
                 </div>
               ))}
@@ -284,7 +284,7 @@ export function ProductDetailView({
               )}
             </div>
 
-            <div className="mt-6 rounded-2xl bg-brand-50 px-4 py-3.5 text-[13px] leading-relaxed text-brand-800 ring-1 ring-brand-100">
+            <div className="mt-6 border border-brand-200 bg-brand-50 px-4 py-3.5 text-[13px] leading-relaxed text-brand-800">
               <strong className="font-semibold">How enquiries work:</strong> adding a saree to your cart does not reserve
               it. Send us your list on WhatsApp. We confirm availability and price personally before any sale.
             </div>
@@ -293,11 +293,11 @@ export function ProductDetailView({
 
         {/* Related */}
         {related.length > 0 && (
-          <section className="mt-16 border-t border-brand-100 pt-12 lg:mt-24">
+          <section className="mt-16 border-t border-brand-200 pt-10 lg:mt-24">
             <div className="flex items-end justify-between gap-4">
               <div className="min-w-0">
                 <p className="section-label">You may also like</p>
-                <h2 className="mt-2 break-words font-display text-2xl font-semibold text-ink sm:text-3xl">
+                <h2 className="mt-2 break-words font-display text-2xl font-normal text-ink sm:text-3xl">
                   {product.category ? `More from ${product.category}` : 'More sarees you may like'}
                 </h2>
               </div>
@@ -308,7 +308,7 @@ export function ProductDetailView({
                 View all
               </Link>
             </div>
-            <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+            <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-7">
               {related.map((p) => (
                 <ShopProductCard key={p.id} product={p} />
               ))}
@@ -334,7 +334,7 @@ export function ProductDetailView({
             <button
               type="button"
               onClick={() => setLightbox(false)}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
               aria-label="Close image viewer"
             >
               <X size={20} />
@@ -345,19 +345,19 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={() => stepImage(-1)}
-                className="absolute left-3 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25 sm:left-8"
+                className="absolute left-3 z-10 grid h-12 w-12 place-items-center border border-white/20 bg-white/10 text-white transition hover:bg-white/20 sm:left-8"
                 aria-label="Previous image"
               >
                 <ChevronLeft size={24} />
               </button>
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cover} alt={product.name} className="max-h-full max-w-full rounded-2xl object-contain shadow-lift" />
+            <img src={cover} alt={product.name} className="max-h-full max-w-full object-contain" />
             {images.length > 1 && (
               <button
                 type="button"
                 onClick={() => stepImage(1)}
-                className="absolute right-3 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25 sm:right-8"
+                className="absolute right-3 z-10 grid h-12 w-12 place-items-center border border-white/20 bg-white/10 text-white transition hover:bg-white/20 sm:right-8"
                 aria-label="Next image"
               >
                 <ChevronRight size={24} />

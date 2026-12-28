@@ -23,8 +23,8 @@ const config: Config = {
         gold: '#B9894A',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
+        sans: ['var(--font-karla)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-fraunces)', 'Georgia', 'serif'],
       },
       boxShadow: {
         soft: '0 1px 2px rgba(16,42,67,0.04), 0 8px 24px -12px rgba(16,42,67,0.14)',

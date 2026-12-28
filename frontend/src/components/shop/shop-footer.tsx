@@ -13,8 +13,9 @@ export function ShopFooter({ shop }: { shop: Shop | null }) {
   const encodedText = encodeURIComponent(`${shareText}. Browse real photos and prices, and enquire on WhatsApp.`);
 
   return (
-    <footer className="mt-auto bg-brand-900 text-brand-100">
-      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+    <footer className="relative mt-auto overflow-hidden bg-brand-900 text-brand-100">
+      <div aria-hidden className="weave-light pointer-events-none absolute inset-0 opacity-60" />
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <BrandMark light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-200/90">
@@ -63,7 +64,7 @@ export function ShopFooter({ shop }: { shop: Shop | null }) {
         </div>
 
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">Explore</h3>
+          <h3 className="border-b border-white/15 pb-2 font-display text-lg font-normal text-white">Explore</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <Link href="/" className="transition hover:text-white">
@@ -94,7 +95,7 @@ export function ShopFooter({ shop }: { shop: Shop | null }) {
         </div>
 
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">Visit our shop</h3>
+          <h3 className="border-b border-white/15 pb-2 font-display text-lg font-normal text-white">Visit our shop</h3>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
               <MapPin size={16} className="mt-0.5 shrink-0 text-brand-300" />
@@ -119,7 +120,7 @@ export function ShopFooter({ shop }: { shop: Shop | null }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-[calc(6rem_+_env(safe-area-inset-bottom))] pt-5 text-xs text-brand-300 sm:flex-row sm:px-6 md:pb-5 lg:px-8">
           <p>© {new Date().getFullYear()} {name}. All rights reserved.</p>
           <p>Enquiries are confirmed personally on WhatsApp or by phone. No online payment is collected.</p>
