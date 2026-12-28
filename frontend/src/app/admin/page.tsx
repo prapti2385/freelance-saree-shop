@@ -144,19 +144,19 @@ export default function DashboardPage() {
       {/* Primary stats */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {loading && !data ? (
-          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[118px] rounded-2xl" />)
+          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[118px] rounded-none" />)
         ) : stats ? (
           <>
-            <div className="relative col-span-2 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-700 to-brand-500 p-5 text-white shadow-lift sm:col-span-2 lg:col-span-1">
-              <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
-              <div className="flex items-center justify-between">
+            <div className="relative col-span-2 overflow-hidden border border-brand-600 bg-brand-700 p-5 text-white sm:col-span-2 lg:col-span-1">
+              <div aria-hidden className="weave-light pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative flex items-center justify-between">
                 <p className="text-xs font-semibold text-brand-100">Today&apos;s revenue</p>
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15">
+                <span className="grid h-8 w-8 place-items-center rounded-none bg-white/15">
                   <IndianRupee size={15} />
                 </span>
               </div>
-              <p className="mt-3 text-[28px] font-bold leading-none tracking-tight">{formatINR(stats.todayRevenue)}</p>
-              <p className="mt-2 text-xs text-brand-100/90">
+              <p className="relative mt-3 text-[28px] font-bold leading-none tracking-tight">{formatINR(stats.todayRevenue)}</p>
+              <p className="relative mt-2 text-xs text-brand-100/90">
                 {stats.todayTransactions} sale{stats.todayTransactions === 1 ? '' : 's'} today
               </p>
             </div>
@@ -257,7 +257,7 @@ export default function DashboardPage() {
                 key={a.href}
                 href={a.href}
                 className={cn(
-                  'flex min-h-[84px] flex-col justify-between rounded-xl border p-3 text-left transition',
+                  'flex min-h-[84px] flex-col justify-between rounded-none border p-3 text-left transition',
                   i === 0
                     ? 'border-brand-700 bg-brand-700 text-white hover:bg-brand-800'
                     : 'border-slate-100 bg-brand-50/60 text-brand-800 hover:border-brand-200 hover:bg-brand-50',
@@ -295,8 +295,8 @@ export default function DashboardPage() {
               <ul className="divide-y divide-slate-100">
                 {data.recentSales.map((sale) => (
                   <li key={sale.id}>
-                    <Link href={`/admin/sales/${sale.id}`} className="flex items-center gap-3 py-3 transition hover:bg-brand-50/50 sm:px-2 sm:rounded-xl">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+                    <Link href={`/admin/sales/${sale.id}`} className="flex items-center gap-3 py-3 transition hover:bg-brand-50/50 sm:px-2 sm:rounded-none">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                         <ReceiptIndianRupee size={17} />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -362,7 +362,7 @@ export default function DashboardPage() {
               <ul className="divide-y divide-slate-100">
                 {data.lowStock.map((item) => (
                   <li key={item.variantId} className="flex items-center gap-3 py-3">
-                    <ProductImage src={item.image} alt={item.name} className="h-12 w-10 shrink-0 rounded-lg" />
+                    <ProductImage src={item.image} alt={item.name} className="h-12 w-10 shrink-0 rounded-none" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-ink">{item.name}</p>
                       <p className="truncate text-xs text-slate-500">
@@ -401,7 +401,7 @@ export default function DashboardPage() {
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i}>
-                <Skeleton className="aspect-[3/4] w-full rounded-xl" />
+                <Skeleton className="aspect-[3/4] w-full rounded-none" />
                 <Skeleton className="mt-2 h-4 w-3/4" />
                 <Skeleton className="mt-1.5 h-3 w-1/2" />
               </div>
@@ -411,9 +411,9 @@ export default function DashboardPage() {
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {data.recentProducts.map((p) => (
               <Link key={p.id} href={`/admin/inventory/${p.id}`} className="group block">
-                <div className="relative overflow-hidden rounded-xl bg-brand-50 ring-1 ring-brand-100/70">
+                <div className="relative overflow-hidden rounded-none bg-brand-50 ring-1 ring-brand-100/70">
                   <ProductImage src={p.image} alt={p.name} className="aspect-[3/4] w-full" imgClassName="transition-transform duration-500 group-hover:scale-105" />
-                  {!p.published && <span className="badge absolute left-2 top-2 bg-white/95 text-slate-600 shadow-sm">Draft</span>}
+                  {!p.published && <span className="badge absolute left-2 top-2 bg-white/95 text-slate-600 ">Draft</span>}
                 </div>
                 <p className="mt-2 line-clamp-1 text-sm font-semibold text-ink">{p.name}</p>
                 <p className="mt-0.5 text-xs text-slate-500">
@@ -459,7 +459,7 @@ function StatCard({
     <div className="card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-semibold text-slate-500">{label}</p>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-none bg-brand-50 text-brand-600">
           <Icon size={15} />
         </span>
       </div>
@@ -488,7 +488,7 @@ function SmallStat({
   };
   return (
     <div className="card flex items-center gap-3 p-3.5 sm:p-4">
-      <span className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', tones[tone])}>
+      <span className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-none', tones[tone])}>
         <Icon size={18} />
       </span>
       <div className="min-w-0">

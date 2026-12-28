@@ -113,7 +113,7 @@ export default function SalesHistoryPage() {
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-slate-100"
               aria-label="Clear search"
             >
               <X size={16} />
@@ -168,7 +168,7 @@ export default function SalesHistoryPage() {
         ) : loading && !data ? (
           <div className="space-y-3">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton key={i} className="h-[128px] rounded-2xl" />
+              <Skeleton key={i} className="h-[128px] rounded-none" />
             ))}
           </div>
         ) : data && data.items.length > 0 ? (
@@ -180,7 +180,7 @@ export default function SalesHistoryPage() {
                   <Link
                     key={sale.id}
                     href={`/admin/sales/${sale.id}`}
-                    className="card block p-4 transition hover:border-brand-200 hover:shadow-lift"
+                    className="card block p-4 transition hover:border-brand-200 hover:"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">

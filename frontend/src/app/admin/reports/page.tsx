@@ -229,20 +229,20 @@ export default function ReportsPage() {
         <div className="mt-6 space-y-5">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-[112px] rounded-2xl" />
+              <Skeleton key={i} className="h-[112px] rounded-none" />
             ))}
           </div>
-          <Skeleton className="h-[300px] rounded-2xl" />
+          <Skeleton className="h-[300px] rounded-none" />
         </div>
       ) : (
         <div className={cn('mt-6 space-y-5', loading && 'opacity-70 transition-opacity')}>
           {/* Overview */}
           <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <div className="relative col-span-2 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-700 to-brand-500 p-5 text-white shadow-lift lg:col-span-1">
-              <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
+            <div className="relative col-span-2 overflow-hidden rounded-none bg-brand-700 p-5 text-white  lg:col-span-1">
+              <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-none bg-white/10" />
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold text-brand-100">Total revenue</p>
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15">
+                <span className="grid h-8 w-8 place-items-center rounded-none bg-white/15">
                   <IndianRupee size={15} />
                 </span>
               </div>
@@ -292,7 +292,7 @@ export default function ReportsPage() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-100">
+              <div className="rounded-none bg-brand-50 p-4 ring-1 ring-brand-100">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-brand-500">Gross profit</p>
                 <p className={cn('mt-1.5 text-2xl font-bold leading-none', data.profit.profit >= 0 ? 'text-brand-900' : 'text-rose-600')}>
                   {formatINR(data.profit.profit)}
@@ -301,11 +301,11 @@ export default function ReportsPage() {
                   <p className="mt-1.5 text-[11px] font-medium text-amber-700">Partial — see note below</p>
                 )}
               </div>
-              <div className="rounded-2xl bg-slate-50 p-4">
+              <div className="rounded-none bg-slate-50 p-4">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Revenue</p>
                 <p className="mt-1.5 text-2xl font-bold leading-none text-ink">{formatINR(data.profit.revenue)}</p>
               </div>
-              <div className="rounded-2xl bg-slate-50 p-4">
+              <div className="rounded-none bg-slate-50 p-4">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cost of goods sold</p>
                 <p className="mt-1.5 text-2xl font-bold leading-none text-ink">{formatINR(data.profit.cogs)}</p>
               </div>
@@ -363,14 +363,14 @@ export default function ReportsPage() {
                   {!hasSales ? ' · no sales in this period' : ''}
                 </p>
               </div>
-              <div className="flex items-center rounded-xl border border-slate-200 bg-white p-1">
+              <div className="flex items-center rounded-none border border-slate-200 bg-white p-1">
                 {GRANULARITIES.map((g) => (
                   <button
                     key={g.value}
                     type="button"
                     onClick={() => setGranularity(g.value)}
                     className={cn(
-                      'min-h-[34px] rounded-lg px-3 text-xs font-semibold transition',
+                      'min-h-[34px] rounded-none px-3 text-xs font-semibold transition',
                       granularity === g.value ? 'bg-brand-700 text-white' : 'text-slate-500 hover:bg-slate-100',
                     )}
                   >
@@ -432,7 +432,7 @@ export default function ReportsPage() {
               <p className="mt-0.5 text-xs text-slate-500">Top 10 colour variants by pieces sold</p>
 
               {data.top.items.length === 0 ? (
-                <p className="mt-6 rounded-xl bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+                <p className="mt-6 rounded-none bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                   No saree sales in this period.
                 </p>
               ) : (
@@ -441,7 +441,7 @@ export default function ReportsPage() {
                     <li key={item.variantId}>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-2.5">
-                          <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-50 text-[11px] font-bold text-brand-700 ring-1 ring-brand-100">
+                          <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-none bg-brand-50 text-[11px] font-bold text-brand-700 ring-1 ring-brand-100">
                             {index + 1}
                           </span>
                           <div className="min-w-0">
@@ -458,9 +458,9 @@ export default function ReportsPage() {
                           <p className="mt-0.5 text-xs text-slate-500">{formatINR(item.revenue)}</p>
                         </div>
                       </div>
-                      <div className="mt-2 ml-[34px] h-1.5 overflow-hidden rounded-full bg-brand-50">
+                      <div className="mt-2 ml-[34px] h-1.5 overflow-hidden rounded-none bg-brand-50">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400"
+                          className="h-full rounded-none bg-brand-600"
                           style={{ width: `${Math.max(4, Math.round((item.quantitySold / maxSold) * 100))}%` }}
                         />
                       </div>
@@ -514,7 +514,7 @@ export default function ReportsPage() {
 
                 <ul className="space-y-2.5">
                   {data.payments.items.map((p) => (
-                    <li key={p.method} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-2.5">
+                    <li key={p.method} className="flex items-center justify-between gap-3 rounded-none bg-slate-50 px-3.5 py-2.5">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: PAYMENT_META[p.method].color }} />
                         <div className="min-w-0">
@@ -535,7 +535,7 @@ export default function ReportsPage() {
           {/* Stock movements */}
           <section className="card p-4 sm:p-5">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+              <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                 <Boxes size={17} />
               </span>
               <div>
@@ -550,7 +550,7 @@ export default function ReportsPage() {
                 const qty = row?.quantity ?? 0;
                 const count = row?.count ?? 0;
                 return (
-                  <div key={tile.type} className="rounded-2xl border border-slate-100 bg-white p-3.5">
+                  <div key={tile.type} className="rounded-none border border-slate-100 bg-white p-3.5">
                     <span className={cn('badge', MOVEMENT_META[tile.type].cls)}>{tile.label}</span>
                     <p className="mt-2.5 text-2xl font-bold leading-none text-ink">
                       {qty > 0 ? '+' : ''}
@@ -585,7 +585,7 @@ function ReportStat({
     <div className="card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-semibold text-slate-500">{label}</p>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-none bg-brand-50 text-brand-600">
           <Icon size={15} />
         </span>
       </div>

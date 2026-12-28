@@ -179,7 +179,7 @@ function TagsInner() {
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-slate-100"
               aria-label="Clear search"
             >
               <X size={16} />
@@ -210,7 +210,7 @@ function TagsInner() {
         ) : loading && !rows ? (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <Skeleton key={i} className="h-[84px] rounded-2xl" />
+              <Skeleton key={i} className="h-[84px] rounded-none" />
             ))}
           </div>
         ) : cards.length === 0 ? (
@@ -227,12 +227,12 @@ function TagsInner() {
                   type="button"
                   onClick={() => toggle(card.productId)}
                   className={cn(
-                    'flex items-center gap-3 rounded-2xl border bg-white p-2.5 text-left shadow-soft transition',
+                    'flex items-center gap-3 rounded-none border bg-white p-2.5 text-left  transition',
                     active ? 'border-brand-600 ring-2 ring-brand-200' : 'border-white/80 hover:border-brand-200',
                   )}
                   aria-pressed={active}
                 >
-                  <ProductImage src={card.image} alt={card.name} className="h-[62px] w-[50px] shrink-0 rounded-xl" />
+                  <ProductImage src={card.image} alt={card.name} className="h-[62px] w-[50px] shrink-0 rounded-none" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-ink">{card.name}</p>
                     <p className="mt-0.5 truncate text-xs text-slate-500">{card.colours.join(', ')}</p>
@@ -273,7 +273,7 @@ function TagsInner() {
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 print:grid-cols-3">
             {tags.map((tag) => (
-              <div key={tag.key} className="print-tag flex flex-col items-center rounded-2xl border border-brand-200 bg-white p-4 text-center">
+              <div key={tag.key} className="print-tag flex flex-col items-center rounded-none border border-brand-200 bg-white p-4 text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={tag.qr} alt={`QR for ${tag.sku}`} className="h-28 w-28" />
                 <p className="mt-2 line-clamp-2 font-display text-[15px] font-semibold leading-snug text-ink">{tag.name}</p>

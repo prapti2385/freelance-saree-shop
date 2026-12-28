@@ -23,7 +23,7 @@ export function PageLoader({ label = 'Loading…' }: { label?: string }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-xl bg-slate-200/60', className)} />;
+  return <div className={cn('animate-pulse rounded-none bg-brand-200/50', className)} />;
 }
 
 export function Badge({
@@ -75,7 +75,7 @@ export function EmptyState({
   const TitleTag = titleTag;
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
-      <div className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-400 ring-1 ring-brand-100">
+      <div className="mb-4 grid h-14 w-14 place-items-center rounded-none bg-brand-100 text-brand-500 ring-1 ring-brand-200">
         <Icon size={26} />
       </div>
       <TitleTag className="text-base font-semibold text-ink">{title}</TitleTag>
@@ -87,7 +87,7 @@ export function EmptyState({
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-rose-100 bg-rose-50/60 px-6 py-10 text-center">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-none border border-rose-200 bg-rose-50 px-6 py-10 text-center">
       <AlertCircle className="text-rose-500" size={26} />
       <p className="text-sm font-medium text-rose-800">{message}</p>
       {onRetry && (
@@ -102,7 +102,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">
+    <div className="flex items-start gap-2 rounded-none border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">
       <AlertCircle size={17} className="mt-0.5 shrink-0" />
       <span>{message}</span>
     </div>
@@ -142,10 +142,10 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <button type="button" aria-label="Close dialog" className="absolute inset-0 animate-fade-in cursor-default bg-brand-950/45 backdrop-blur-[2px]" onClick={onClose} />
+      <button type="button" aria-label="Close dialog" className="absolute inset-0 animate-fade-in cursor-default bg-brand-950/60" onClick={onClose} />
       <div
         className={cn(
-          'relative z-10 flex max-h-[92vh] w-full animate-sheet-in flex-col rounded-t-3xl bg-white shadow-lift sm:animate-slide-up sm:rounded-3xl',
+          'relative z-10 flex max-h-[92vh] w-full animate-sheet-in flex-col rounded-none border border-brand-200 bg-white sm:animate-slide-up',
           size === 'lg' ? 'sm:max-w-2xl' : size === 'sm' ? 'sm:max-w-sm' : 'sm:max-w-lg',
         )}
       >
@@ -155,7 +155,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-none text-slate-500 transition hover:bg-brand-50"
             aria-label="Close"
           >
             <X size={18} />
@@ -163,7 +163,7 @@ export function Modal({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">{children}</div>
         {footer && (
-          <div className="shrink-0 border-t border-slate-100 bg-white px-5 pb-[calc(0.875rem_+_env(safe-area-inset-bottom))] pt-3.5 sm:rounded-b-3xl">
+          <div className="shrink-0 border-t border-slate-100 bg-white px-5 pb-[calc(0.875rem_+_env(safe-area-inset-bottom))] pt-3.5 sm:rounded-none">
             {footer}
           </div>
         )}
@@ -273,7 +273,7 @@ export function Alert({
   }[tone];
   const Icon = map.Icon;
   return (
-    <div className={cn('flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm leading-relaxed', map.cls, className)}>
+    <div className={cn('flex items-start gap-2.5 rounded-none border px-3.5 py-3 text-sm leading-relaxed', map.cls, className)}>
       <Icon size={17} className="mt-0.5 shrink-0" />
       <div className="min-w-0">{children}</div>
     </div>
@@ -313,7 +313,7 @@ export function Toggle({
       >
         <span
           className={cn(
-            'absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform',
+            'absolute left-0.5 top-0.5 h-6 w-6 rounded-none bg-white shadow transition-transform',
             checked ? 'translate-x-5' : 'translate-x-0',
           )}
         />
@@ -334,7 +334,7 @@ export function ProductImage({
   imgClassName?: string;
 }) {
   return (
-    <div className={cn('relative overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-brand-200', className)}>
+    <div className={cn('relative overflow-hidden bg-brand-100', className)}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt} loading="lazy" className={cn('h-full w-full object-cover', imgClassName)} />

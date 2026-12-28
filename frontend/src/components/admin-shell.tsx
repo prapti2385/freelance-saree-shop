@@ -130,8 +130,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors',
-                  active ? 'bg-white/12 text-white shadow-sm' : 'text-brand-200/80 hover:bg-white/[0.07] hover:text-white',
+                  'flex min-h-[44px] items-center gap-3 rounded-none px-3.5 text-sm font-semibold transition-colors',
+                  active ? 'bg-white/15 text-white' : 'text-brand-200/80 hover:bg-white/[0.08] hover:text-white',
                 )}
                 aria-current={active ? 'page' : undefined}
               >
@@ -142,9 +142,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="m-3.5 rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10">
+        <div className="m-3.5 border border-white/10 bg-white/[0.06] p-3.5">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-400 text-sm font-bold text-brand-950">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-none bg-brand-400 text-sm font-bold text-brand-950">
               {initials(user.name)}
             </span>
             <div className="min-w-0">
@@ -153,13 +153,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <Link href="/" target="_blank" className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white transition hover:bg-white/15">
+            <Link href="/" target="_blank" className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-none bg-white/10text-xs font-semibold text-white transition hover:bg-white/15">
               <Store size={14} /> Shop
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white transition hover:bg-rose-500/70"
+              className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-none bg-white/10text-xs font-semibold text-white transition hover:bg-rose-500/70"
             >
               <LogOut size={14} /> Log out
             </button>
@@ -168,7 +168,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 border-b border-brand-100 bg-white/90 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-40 border-b border-brand-200 bg-white lg:hidden">
         <div className="flex h-14 items-center justify-between gap-3 px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <BrandMark href="/admin" compact />
@@ -177,7 +177,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setMoreOpen(true)}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-none bg-brand-700 text-xs font-bold text-white"
             aria-label="Account and more options"
           >
             {initials(user.name)}
@@ -192,7 +192,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile bottom nav */}
       <nav
-        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-brand-100 bg-white/95 backdrop-blur-xl lg:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-brand-200 bg-white lg:hidden"
         aria-label="Primary"
       >
         <div className={cn('grid h-[62px]', primary.length >= 4 ? 'grid-cols-5' : 'grid-cols-4')}>
@@ -208,7 +208,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 )}
                 aria-current={active ? 'page' : undefined}
               >
-                {active && <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-brand-700" />}
+                {active && <span className="absolute top-0 h-[2px] w-8 bg-brand-700" />}
                 <item.icon size={21} strokeWidth={active ? 2.3 : 1.9} />
                 {item.label === 'Stock history' ? 'History' : item.label}
               </Link>
@@ -227,8 +227,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* More sheet */}
       <Modal open={moreOpen} onClose={() => setMoreOpen(false)} title="Account & menu">
-        <div className="flex items-center gap-3 rounded-2xl bg-brand-50 p-3.5 ring-1 ring-brand-100">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">
+        <div className="flex items-center gap-3 border border-brand-200 bg-brand-50 p-3.5">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-none bg-brand-700 text-sm font-bold text-white">
             {initials(user.name)}
           </span>
           <div className="min-w-0">
@@ -244,9 +244,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               onClick={() => setMoreOpen(false)}
-              className="flex min-h-[50px] items-center gap-3 rounded-xl px-3 text-[15px] font-semibold text-ink transition hover:bg-brand-50"
+              className="flex min-h-[50px] items-center gap-3 rounded-none px-3 text-[15px] font-semibold text-ink transition hover:bg-brand-50"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-50 text-brand-700">
+              <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-700">
                 <item.icon size={18} />
               </span>
               <span className="flex-1">{item.label}</span>

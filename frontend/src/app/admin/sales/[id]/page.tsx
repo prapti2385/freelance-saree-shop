@@ -76,7 +76,7 @@ export default function SaleDetailsPage() {
           <h1 className="page-title mt-2">{sale.saleNumber}</h1>
           <p className="mt-1.5 text-sm text-slate-500">{formatDateTime(sale.createdAt)}</p>
         </div>
-        <div className="rounded-2xl bg-brand-700 px-5 py-3.5 text-white shadow-lift sm:text-right">
+        <div className="rounded-none bg-brand-700 px-5 py-3.5 text-white  sm:text-right">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-200">Total amount</p>
           <p className="mt-0.5 text-2xl font-bold leading-none">{formatINR(sale.totalAmount)}</p>
         </div>
@@ -102,7 +102,7 @@ export default function SaleDetailsPage() {
               return (
                 <li key={item.id} className="px-4 py-4 sm:px-5">
                   <div className="flex items-start gap-3">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-xs font-bold text-brand-700 ring-1 ring-brand-100">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-none bg-brand-50 text-xs font-bold text-brand-700 ring-1 ring-brand-100">
                       {index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -155,7 +155,7 @@ export default function SaleDetailsPage() {
           {/* Customer */}
           <section className="card p-4 sm:p-5">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+              <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                 <User size={17} />
               </span>
               <h2 className="text-[15px] font-bold text-ink">Customer</h2>
@@ -193,14 +193,14 @@ export default function SaleDetailsPage() {
           {/* Payments */}
           <section className="card p-4 sm:p-5">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+              <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                 <Wallet size={17} />
               </span>
               <h2 className="text-[15px] font-bold text-ink">Payment breakdown</h2>
             </div>
             <ul className="mt-3.5 space-y-2">
               {sale.payments.map((p, i) => (
-                <li key={p.id ?? i} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-2.5">
+                <li key={p.id ?? i} className="flex items-center justify-between gap-3 rounded-none bg-slate-50 px-3.5 py-2.5">
                   <span className={cn('badge', PAYMENT_META[p.method].cls)}>{PAYMENT_META[p.method].label}</span>
                   <span className="text-sm font-bold text-ink">{formatINR(p.amount)}</span>
                 </li>

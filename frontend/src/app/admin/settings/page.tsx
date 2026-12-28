@@ -113,7 +113,7 @@ export default function SettingsPage() {
         {/* Shop details */}
         <section className="card p-4 sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+            <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
               <Building2 size={17} />
             </span>
             <div>
@@ -168,7 +168,7 @@ export default function SettingsPage() {
         {/* Contact */}
         <section className="card p-4 sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
+            <span className="grid h-9 w-9 place-items-center rounded-none bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
               <MessageCircle size={17} />
             </span>
             <div>
@@ -220,7 +220,7 @@ export default function SettingsPage() {
         {/* Inventory */}
         <section className="card p-4 sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+            <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
               <Store size={17} />
             </span>
             <div>

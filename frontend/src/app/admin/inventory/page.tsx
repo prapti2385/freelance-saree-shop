@@ -334,10 +334,10 @@ export default function InventoryPage() {
             aria-label="Search inventory"
           />
           {search && (
-            <button
+                          <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-brand-50"
               aria-label="Clear search"
             >
               <X size={16} />
@@ -348,7 +348,7 @@ export default function InventoryPage() {
           <button type="button" onClick={() => setSheetOpen(true)} className="btn-secondary flex-1 sm:flex-none">
             <SlidersHorizontal size={16} /> Filters
             {activeCount > 0 && (
-              <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-brand-700 px-1.5 text-[11px] font-bold text-white">
+              <span className="grid h-5 min-w-[20px] place-items-center rounded-none bg-brand-700 px-1.5 text-[11px] font-bold text-white">
                 {activeCount}
               </span>
             )}
@@ -365,11 +365,11 @@ export default function InventoryPage() {
               </option>
             ))}
           </select>
-          <div className="hidden items-center rounded-xl border border-slate-200 bg-white p-1 sm:flex">
+                        <div className="hidden items-center border border-brand-200 bg-white p-1 sm:flex">
             <button
               type="button"
               onClick={() => changeView('grid')}
-              className={cn('grid h-9 w-9 place-items-center rounded-lg transition', view === 'grid' ? 'bg-brand-700 text-white' : 'text-slate-500 hover:bg-slate-100')}
+              className={cn('grid h-9 w-9 place-items-center transition', view === 'grid' ? 'bg-brand-700 text-white' : 'text-slate-500 hover:bg-brand-50')}
               aria-label="Grid view"
             >
               <Grid2X2 size={16} />
@@ -377,7 +377,7 @@ export default function InventoryPage() {
             <button
               type="button"
               onClick={() => changeView('list')}
-              className={cn('grid h-9 w-9 place-items-center rounded-lg transition', view === 'list' ? 'bg-brand-700 text-white' : 'text-slate-500 hover:bg-slate-100')}
+              className={cn('grid h-9 w-9 place-items-center transition', view === 'list' ? 'bg-brand-700 text-white' : 'text-slate-500 hover:bg-brand-50')}
               aria-label="List view"
             >
               <List size={17} />
@@ -401,7 +401,7 @@ export default function InventoryPage() {
                 key={key}
                 type="button"
                 onClick={() => setFilter(key as keyof Filters, '')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-800 shadow-sm ring-1 ring-brand-200"
+                className="inline-flex items-center gap-1.5 rounded-none bg-white px-3 py-1.5 text-xs font-semibold text-brand-800  ring-1 ring-brand-200"
               >
                 {label}
                 <X size={13} />
@@ -420,7 +420,7 @@ export default function InventoryPage() {
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {Array.from({ length: 10 }).map((_, i) => (
                 <div key={i}>
-                  <Skeleton className="aspect-[3/4] w-full rounded-2xl" />
+                  <Skeleton className="aspect-[3/4] w-full rounded-none" />
                   <Skeleton className="mt-2.5 h-4 w-3/4" />
                   <Skeleton className="mt-1.5 h-3 w-1/2" />
                   <Skeleton className="mt-1.5 h-4 w-20" />
@@ -430,7 +430,7 @@ export default function InventoryPage() {
           ) : (
             <div className="space-y-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <Skeleton key={i} className="h-[92px] rounded-2xl" />
+                <Skeleton key={i} className="h-[92px] rounded-none" />
               ))}
             </div>
           )
@@ -442,18 +442,18 @@ export default function InventoryPage() {
                   <Link
                     key={item.id}
                     href={`/admin/inventory/${item.productId}`}
-                    className="group block overflow-hidden rounded-2xl border border-white/80 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
+                    className="group block overflow-hidden border border-brand-200/70 bg-white transition hover:border-brand-400"
                   >
                     <div className="relative">
                       <ProductImage src={item.image} alt={item.name} className="aspect-[3/4] w-full" imgClassName="transition-transform duration-500 group-hover:scale-[1.04]" />
                       <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
-                        <span className={cn('badge shadow-sm', STOCK_META[item.stockStatus].cls)}>
+                        <span className={cn('badge ', STOCK_META[item.stockStatus].cls)}>
                           <span className={cn('h-1.5 w-1.5 rounded-full', STOCK_META[item.stockStatus].dot)} />
                           {item.stockStatus === 'IN_STOCK' ? `${item.quantity} in stock` : STOCK_META[item.stockStatus].label}
                         </span>
                       </div>
                       {!item.published && (
-                        <span className="badge absolute right-2 top-2 bg-white/95 text-slate-600 shadow-sm">Draft</span>
+                        <span className="badge absolute right-2 top-2 bg-white/95 text-slate-600 ">Draft</span>
                       )}
                     </div>
                     <div className="p-3">
@@ -478,9 +478,9 @@ export default function InventoryPage() {
                   <Link
                     key={item.id}
                     href={`/admin/inventory/${item.productId}`}
-                    className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white p-3 shadow-soft transition hover:border-brand-200 hover:shadow-lift sm:gap-4 sm:p-3.5"
+                    className="flex items-center gap-3 border border-brand-200/70 bg-white p-3 transition hover:border-brand-400 sm:gap-4 sm:p-3.5"
                   >
-                    <ProductImage src={item.image} alt={item.name} className="h-[76px] w-[60px] shrink-0 rounded-xl sm:h-[84px] sm:w-[68px]" />
+                    <ProductImage src={item.image} alt={item.name} className="h-[76px] w-[60px] shrink-0 rounded-none sm:h-[84px] sm:w-[68px]" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <p className="truncate text-sm font-bold text-ink">{item.name}</p>

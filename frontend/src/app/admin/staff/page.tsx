@@ -209,7 +209,7 @@ export default function StaffPage() {
                   <div className="flex min-w-0 items-start gap-3">
                     <span
                       className={cn(
-                        'grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-sm font-bold',
+                        'grid h-12 w-12 shrink-0 place-items-center rounded-none text-sm font-bold',
                         member.active ? 'bg-brand-700 text-white' : 'bg-slate-200 text-slate-500',
                       )}
                     >
@@ -279,14 +279,14 @@ export default function StaffPage() {
       {/* Role guide */}
       <section className="card mt-6 p-4 sm:p-5">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+          <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
             <ShieldCheck size={17} />
           </span>
           <h2 className="text-[15px] font-bold text-ink">What each role can do</h2>
         </div>
         <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {ROLES.map((r) => (
-            <div key={r} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
+            <div key={r} className="rounded-none border border-slate-100 bg-slate-50/60 p-3.5">
               <span className={cn('badge', ROLE_META[r].cls)}>{ROLE_META[r].label}</span>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">{ROLE_META[r].description}</p>
               {r === 'SALES_STAFF' && <p className="mt-1.5 text-xs leading-relaxed text-slate-500">Purchase prices and profit reports are hidden from sales staff.</p>}

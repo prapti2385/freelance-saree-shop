@@ -262,7 +262,7 @@ export default function EditSareePage() {
       </div>
 
       {product.archived && (
-        <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col gap-3 rounded-none border border-amber-200 bg-amber-50 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-amber-900">
             This saree is <strong>archived</strong>. It is hidden from inventory and the website. Saving this form also restores it.
           </p>
@@ -297,11 +297,11 @@ export default function EditSareePage() {
           ) : (
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {product.images.map((img, index) => (
-                <div key={img.id} className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
+                <div key={img.id} className="overflow-hidden rounded-none border border-brand-100 bg-white ">
                   <div className="relative">
                     <ProductImage src={img.url} alt={`${product.name} photo ${index + 1}`} className="aspect-[3/4] w-full" />
                     {index === 0 ? (
-                      <span className="badge absolute left-2 top-2 bg-brand-700 text-white shadow-sm">
+                      <span className="badge absolute left-2 top-2 bg-brand-700 text-white ">
                         <Star size={10} /> Cover
                       </span>
                     ) : (
@@ -309,7 +309,7 @@ export default function EditSareePage() {
                         type="button"
                         onClick={() => setCover(index)}
                         disabled={imageBusy}
-                        className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-brand-800 shadow-sm transition hover:bg-white disabled:opacity-50"
+                        className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-none bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-brand-800  transition hover:bg-white disabled:opacity-50"
                       >
                         <Star size={11} /> Set cover
                       </button>
@@ -321,7 +321,7 @@ export default function EditSareePage() {
                         type="button"
                         onClick={() => moveImage(index, -1)}
                         disabled={index === 0 || imageBusy}
-                        className="grid h-9 w-9 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30"
+                        className="grid h-9 w-9 place-items-center rounded-none text-slate-600 hover:bg-slate-100 disabled:opacity-30"
                         aria-label="Move photo left"
                       >
                         <ChevronLeft size={17} />
@@ -330,7 +330,7 @@ export default function EditSareePage() {
                         type="button"
                         onClick={() => moveImage(index, 1)}
                         disabled={index === product.images.length - 1 || imageBusy}
-                        className="grid h-9 w-9 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30"
+                        className="grid h-9 w-9 place-items-center rounded-none text-slate-600 hover:bg-slate-100 disabled:opacity-30"
                         aria-label="Move photo right"
                       >
                         <ChevronRight size={17} />
@@ -339,7 +339,7 @@ export default function EditSareePage() {
                     <button
                       type="button"
                       onClick={() => setDeleteImage(img)}
-                      className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                      className="grid h-9 w-9 place-items-center rounded-none text-slate-500 hover:bg-rose-50 hover:text-rose-600"
                       aria-label="Delete photo"
                     >
                       <Trash2 size={16} />

@@ -25,16 +25,16 @@ export function ShopProductCard({ product }: { product: PublicProduct }) {
           imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.035]"
         />
         {product.featured && (
-          <span className="absolute left-0 top-3 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 shadow-sm">
+          <span className="absolute left-0 top-3 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 ">
             Featured
           </span>
         )}
         {inStockCount === 0 ? (
-          <span className="absolute right-3 top-3 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-rose-700 shadow-sm">
+          <span className="absolute right-3 top-3 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-rose-700 ">
             Sold out
           </span>
         ) : product.variants.length > 1 && inStockCount === 1 ? (
-          <span className="absolute right-3 top-3 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-800 shadow-sm">
+          <span className="absolute right-3 top-3 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-800 ">
             Only 1 colour left
           </span>
         ) : null}

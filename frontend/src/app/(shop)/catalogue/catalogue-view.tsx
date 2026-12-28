@@ -297,7 +297,7 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
               >
                 <SlidersHorizontal size={15} /> Filters
                 {activeCount > 0 && (
-                  <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-brand-700 px-1.5 text-[11px] font-bold text-white">
+                  <span className="grid h-5 min-w-[20px] place-items-center rounded-none bg-brand-700 px-1.5 text-[11px] font-bold text-white">
                     {activeCount}
                   </span>
                 )}
@@ -305,7 +305,7 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="input !min-h-[36px] w-auto !rounded-lg !py-1.5 !text-[13px]"
+                className="input !min-h-[36px] w-auto !rounded-none !py-1.5 !text-[13px]"
                 aria-label="Sort sarees"
               >
                 {SORTS.map((s) => (
@@ -326,7 +326,7 @@ export function CatalogueInner({ initialData, initialCategory, initialSearch, sh
                     key={key}
                     type="button"
                     onClick={() => setFilter(key as keyof Filters, '')}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-100"
+                    className="inline-flex items-center gap-1.5 rounded-none bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-100"
                   >
                     {key === 'minPrice' ? `Min ${formatINR(Number(value))}` : key === 'maxPrice' ? `Max ${formatINR(Number(value))}` : value}
                     <X size={13} />

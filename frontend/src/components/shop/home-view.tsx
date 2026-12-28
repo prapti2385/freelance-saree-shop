@@ -106,7 +106,7 @@ export function HomeView({ shop, products }: { shop: Shop | null; products: Publ
                         <span className="block text-[11px] text-slate-500">Tap to see all sarees</span>
                       </Link>
                       <span className="inline-flex items-center gap-2 pb-1 text-[11px] font-medium text-slate-600">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Available to order today
+                        <span className="h-1.5 w-1.5 rounded-none bg-emerald-500" /> Available to order today
                       </span>
                     </figcaption>
                   )}

@@ -126,7 +126,7 @@ function HistoryInner() {
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-slate-100"
               aria-label="Clear search"
             >
               <X size={16} />
@@ -167,7 +167,7 @@ function HistoryInner() {
         )}
         {productId && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-brand-50 px-3 py-1.5 font-semibold text-brand-800 ring-1 ring-brand-100">
+            <span className="rounded-none bg-brand-50 px-3 py-1.5 font-semibold text-brand-800 ring-1 ring-brand-100">
               Showing movements for one saree
             </span>
             <Link href="/admin/stock/history" className="text-brand-700 underline-offset-2 hover:underline">
@@ -184,7 +184,7 @@ function HistoryInner() {
         ) : loading && !data ? (
           <div className="space-y-3">
             {Array.from({ length: 7 }).map((_, i) => (
-              <Skeleton key={i} className="h-[80px] rounded-2xl" />
+              <Skeleton key={i} className="h-[80px] rounded-none" />
             ))}
           </div>
         ) : data && data.items.length > 0 ? (
@@ -193,7 +193,7 @@ function HistoryInner() {
               <ul className="divide-y divide-slate-100">
                 {data.items.map((m) => (
                   <li key={m.id} className="flex items-start gap-3 px-3.5 py-3.5 sm:items-center sm:gap-4 sm:px-5">
-                    <ProductImage src={m.image} alt={m.productName} className="hidden h-14 w-11 shrink-0 rounded-lg sm:block" />
+                    <ProductImage src={m.image} alt={m.productName} className="hidden h-14 w-11 shrink-0 rounded-none sm:block" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={cn('badge shrink-0', MOVEMENT_META[m.type as MovementType].cls)}>

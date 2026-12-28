@@ -87,7 +87,7 @@ export default function SetupPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-brand-50 to-white px-4 py-8 sm:px-6">
+    <div className="flex min-h-screen flex-col bg-brand-50 px-4 py-8 sm:px-6">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center">
         <div className="mb-6 flex items-center justify-between">
           <BrandMark />
@@ -191,7 +191,7 @@ export default function SetupPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+                    className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-brand-50"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}

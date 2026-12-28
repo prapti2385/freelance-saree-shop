@@ -130,7 +130,7 @@ function StockInner() {
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-slate-100"
               aria-label="Clear search"
             >
               <X size={16} />
@@ -157,7 +157,7 @@ function StockInner() {
         ) : loading && !data ? (
           <div className="space-y-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-[104px] rounded-2xl" />
+              <Skeleton key={i} className="h-[104px] rounded-none" />
             ))}
           </div>
         ) : data && data.items.length > 0 ? (
@@ -166,7 +166,7 @@ function StockInner() {
               {data.items.map((row) => (
                 <div key={row.id} className="card flex flex-col gap-3 p-3 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex min-w-0 items-center gap-3">
-                    <ProductImage src={row.image} alt={row.name} className="h-[68px] w-[54px] shrink-0 rounded-xl" />
+                    <ProductImage src={row.image} alt={row.name} className="h-[68px] w-[54px] shrink-0 rounded-none" />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-ink">{row.name}</p>
                       <p className="mt-0.5 truncate text-xs text-slate-500">
@@ -228,7 +228,7 @@ function StockInner() {
         )}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-brand-100 bg-white px-4 py-3.5 text-xs leading-relaxed text-slate-500">
+      <div className="mt-6 rounded-none border border-brand-100 bg-white px-4 py-3.5 text-xs leading-relaxed text-slate-500">
         <strong className="font-semibold text-brand-800">How stock works:</strong> each colour variant has its own count.
         0 pieces = out of stock, 1–2 pieces = low stock, more than 2 = available. Stock can never go below zero, and every
         sale reduces stock automatically.

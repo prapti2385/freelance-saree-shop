@@ -119,7 +119,7 @@ export function StockActionModal({
       }
     >
       <form id="stock-action-form" onSubmit={onSubmit} className="space-y-4" noValidate>
-        <div className="flex items-center gap-3 rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100">
+        <div className="flex items-center gap-3 rounded-none bg-brand-50 p-3 ring-1 ring-brand-100">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-ink">{target.name}</p>
             <p className="truncate text-xs text-slate-500">
@@ -144,9 +144,9 @@ export function StockActionModal({
                 else setQuantity('1');
               }}
               className={cn(
-                'flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-xl border px-2 text-xs font-semibold transition',
+                'flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-none border px-2 text-xs font-semibold transition',
                 action === a.key
-                  ? 'border-brand-700 bg-brand-700 text-white shadow-sm'
+                  ? 'border-brand-700 bg-brand-700 text-white '
                   : 'border-slate-200 bg-white text-slate-600 hover:border-brand-300',
               )}
             >
@@ -185,7 +185,7 @@ export function StockActionModal({
               <button
                 type="button"
                 onClick={() => setQuantity(String(Math.max(1, (Number.isFinite(qty) ? qty : 1) - 1)))}
-                className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-brand-800 hover:bg-brand-50"
+                className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-none border border-slate-200 bg-white text-brand-800 hover:bg-brand-50"
                 aria-label="Decrease quantity"
               >
                 <Minus size={17} />
@@ -204,7 +204,7 @@ export function StockActionModal({
               <button
                 type="button"
                 onClick={() => setQuantity(String((Number.isFinite(qty) && qty > 0 ? qty : 0) + 1))}
-                className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-brand-800 hover:bg-brand-50"
+                className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-none border border-slate-200 bg-white text-brand-800 hover:bg-brand-50"
                 aria-label="Increase quantity"
               >
                 <Plus size={17} />
@@ -256,7 +256,7 @@ export function StockActionModal({
         </div>
 
         {Number.isFinite(projected) && projected >= 0 && delta !== 0 && (
-          <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-3 text-sm">
+          <div className="flex items-center justify-between rounded-none bg-slate-50 px-3.5 py-3 text-sm">
             <span className="text-slate-600">Stock after this change</span>
             <span className="font-bold text-ink">
               {target.quantity} → <span className={projected === 0 ? 'text-rose-600' : 'text-brand-800'}>{projected}</span>

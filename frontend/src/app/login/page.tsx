@@ -90,9 +90,8 @@ function LoginInner() {
   return (
     <div className="grid grid-cols-1 min-h-screen bg-white lg:grid-cols-[1.05fr_0.95fr]">
       {/* Brand panel */}
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-700 lg:block">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-500/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl" />
+      <div className="relative hidden overflow-hidden bg-brand-900 lg:block">
+        <div aria-hidden className="weave-light pointer-events-none absolute inset-0 opacity-60" />
         <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
           <BrandMark light />
           <div>
@@ -167,7 +166,7 @@ function LoginInner() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+                  className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-brand-50"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}

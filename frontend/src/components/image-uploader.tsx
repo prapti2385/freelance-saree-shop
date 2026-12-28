@@ -111,7 +111,7 @@ export function ImageUploader({
           type="button"
           onClick={pick}
           disabled={uploading || remaining <= 0}
-          className="flex min-h-[132px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50/50 px-4 py-5 text-center transition hover:border-brand-400 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-[132px] w-full flex-col items-center justify-center gap-2 rounded-none border-2 border-dashed border-brand-200 bg-brand-50/50 px-4 py-5 text-center transition hover:border-brand-400 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {uploading ? (
             <>
@@ -120,12 +120,12 @@ export function ImageUploader({
                 Uploading {count} photo{count === 1 ? '' : 's'}… {progress}%
               </span>
               <span className="h-1.5 w-40 overflow-hidden rounded-full bg-brand-100">
-                <span className="block h-full rounded-full bg-brand-600 transition-all" style={{ width: `${progress}%` }} />
+                <span className="block h-full rounded-none bg-brand-600 transition-all" style={{ width: `${progress}%` }} />
               </span>
             </>
           ) : (
             <>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-600 shadow-sm ring-1 ring-brand-100">
+              <span className="grid h-10 w-10 place-items-center rounded-none bg-white text-brand-600  ring-1 ring-brand-100">
                 <ImagePlus size={19} />
               </span>
               <span className="text-sm font-semibold text-brand-800">{label}</span>

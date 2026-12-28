@@ -201,7 +201,7 @@ export default function SareeDetailsPage() {
             <span className="section-label">{product.category}</span>
             {product.published ? (
               <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Published
+                <span className="h-1.5 w-1.5 rounded-none bg-emerald-500" /> Published
               </span>
             ) : (
               <span className="badge bg-slate-100 text-slate-600 border border-slate-200">Draft</span>
@@ -233,7 +233,7 @@ export default function SareeDetailsPage() {
       {/* Gallery + info */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <div className="overflow-hidden rounded-3xl bg-brand-50 shadow-soft ring-1 ring-brand-100/70">
+          <div className="overflow-hidden rounded-none bg-brand-50  ring-1 ring-brand-100/70">
             <ProductImage src={cover} alt={product.name} className="aspect-[4/5] w-full" />
           </div>
           {product.images.length > 1 && (
@@ -244,7 +244,7 @@ export default function SareeDetailsPage() {
                   type="button"
                   onClick={() => setMainImage(i)}
                   className={cn(
-                    'h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-brand-50 ring-2 ring-offset-2 transition',
+                    'h-20 w-16 shrink-0 overflow-hidden rounded-none bg-brand-50 ring-2 ring-offset-2 transition',
                     i === mainImage ? 'ring-brand-600' : 'ring-transparent hover:ring-brand-200',
                   )}
                   aria-label={`View photo ${i + 1}`}
@@ -286,7 +286,7 @@ export default function SareeDetailsPage() {
             ) : (
               <p className="mt-2 text-sm italic text-slate-400">No description added.</p>
             )}
-            <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-100 bg-slate-100 text-sm sm:grid-cols-3">
+            <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-none border border-slate-100 bg-slate-100 text-sm sm:grid-cols-3">
               {[
                 ['Fabric', product.fabric || '—'],
                 ['Design', product.design || '—'],
@@ -346,7 +346,7 @@ export default function SareeDetailsPage() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-[13px] font-bold text-brand-700 ring-1 ring-brand-100">
+                    <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-[13px] font-bold text-brand-700 ring-1 ring-brand-100">
                       {v.colour.slice(0, 1).toUpperCase()}
                     </span>
                     <h3 className="text-base font-bold text-ink">{v.colour}</h3>
@@ -378,23 +378,23 @@ export default function SareeDetailsPage() {
 
                 {canManage && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="flex items-center rounded-xl border border-slate-200 bg-white p-1">
-                      <button type="button" onClick={() => openStock(v, 'add')} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50">
+                    <div className="flex items-center rounded-none border border-slate-200 bg-white p-1">
+                      <button type="button" onClick={() => openStock(v, 'add')} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-none px-3 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50">
                         <Plus size={15} /> Add
                       </button>
                       <span className="h-5 w-px bg-slate-200" />
-                      <button type="button" onClick={() => openStock(v, 'remove')} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
+                      <button type="button" onClick={() => openStock(v, 'remove')} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-none px-3 text-xs font-bold text-rose-600 transition hover:bg-rose-50">
                         <Minus size={15} /> Remove
                       </button>
                       <span className="h-5 w-px bg-slate-200" />
-                      <button type="button" onClick={() => openStock(v, 'adjust')} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-amber-700 transition hover:bg-amber-50">
+                      <button type="button" onClick={() => openStock(v, 'adjust')} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-none px-3 text-xs font-bold text-amber-700 transition hover:bg-amber-50">
                         <SlidersHorizontal size={14} /> Adjust
                       </button>
                     </div>
                     <button
                       type="button"
                       onClick={() => setEditVariant(v)}
-                      className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-brand-300 hover:text-brand-700"
+                      className="grid h-10 w-10 place-items-center rounded-none border border-slate-200 bg-white text-slate-600 transition hover:border-brand-300 hover:text-brand-700"
                       aria-label={`Edit ${v.colour} variant`}
                       title="Edit colour, price or cost"
                     >
@@ -403,7 +403,7 @@ export default function SareeDetailsPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteVariant(v)}
-                      className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                      className="grid h-10 w-10 place-items-center rounded-none border border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                       aria-label={`Delete ${v.colour} variant`}
                       title="Delete variant"
                     >
@@ -538,7 +538,7 @@ export default function SareeDetailsPage() {
         ) : qr ? (
           <div className="flex flex-col items-center text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qr.dataUrl} alt="QR code for this saree" className="h-52 w-52 rounded-2xl border border-slate-100 bg-white p-2 shadow-sm" />
+            <img src={qr.dataUrl} alt="QR code for this saree" className="h-52 w-52 rounded-none border border-slate-100 bg-white p-2 " />
             <p className="mt-3 font-display text-lg font-semibold text-ink">{product.name}</p>
             <p className="mt-1 text-xs text-slate-500">Scan with a phone camera to open this saree on the customer website.</p>
             <div className="mt-4 grid w-full grid-cols-2 gap-2.5">

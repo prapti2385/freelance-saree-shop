@@ -292,7 +292,7 @@ export default function NewSalePage() {
         {/* Step 1: choose sarees */}
         <section className="card h-fit p-4 sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">1</span>
+            <span className="grid h-7 w-7 place-items-center rounded-none bg-brand-700 text-xs font-bold text-white">1</span>
             <h2 className="text-[15px] font-bold text-ink">Choose sarees</h2>
           </div>
 
@@ -310,7 +310,7 @@ export default function NewSalePage() {
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100"
+                className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-none text-slate-400 hover:bg-slate-100"
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -320,7 +320,7 @@ export default function NewSalePage() {
 
           <div className="mt-3">
             {resultsError ? (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+              <div className="rounded-none border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
                 {resultsError}{' '}
                 <button type="button" onClick={() => void loadResults()} className="font-semibold underline">
                   Try again
@@ -329,7 +329,7 @@ export default function NewSalePage() {
             ) : searching && !results ? (
               <div className="space-y-2.5">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-[76px] rounded-xl" />
+                  <Skeleton key={i} className="h-[76px] rounded-none" />
                 ))}
               </div>
             ) : results && results.length > 0 ? (
@@ -337,8 +337,8 @@ export default function NewSalePage() {
                 {results.map((row) => {
                   const inCart = cart.find((l) => l.variantId === row.id);
                   return (
-                    <div key={row.id} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-2.5">
-                      <ProductImage src={row.image} alt={row.name} className="h-[64px] w-[52px] shrink-0 rounded-lg" />
+                    <div key={row.id} className="flex items-center gap-3 rounded-none border border-slate-100 bg-white p-2.5">
+                      <ProductImage src={row.image} alt={row.name} className="h-[64px] w-[52px] shrink-0 rounded-none" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold text-ink">{row.name}</p>
                         <p className="mt-0.5 truncate text-xs text-slate-500">
@@ -400,7 +400,7 @@ export default function NewSalePage() {
           <section className="card p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">2</span>
+                <span className="grid h-7 w-7 place-items-center rounded-none bg-brand-700 text-xs font-bold text-white">2</span>
                 <h2 className="text-[15px] font-bold text-ink">Cart</h2>
               </div>
               {cart.length > 0 && (
@@ -411,7 +411,7 @@ export default function NewSalePage() {
             </div>
 
             {cart.length === 0 ? (
-              <div className="mt-4 flex flex-col items-center rounded-xl border border-dashed border-brand-200 bg-brand-50/50 px-4 py-7 text-center">
+              <div className="mt-4 flex flex-col items-center rounded-none border border-dashed border-brand-200 bg-brand-50/50 px-4 py-7 text-center">
                 <ShoppingCart size={22} className="text-brand-400" />
                 <p className="mt-2 text-sm font-semibold text-slate-600">Your sale cart is empty</p>
                 <p className="mt-0.5 text-xs text-slate-500">Tap “Add” on a saree to start the sale.</p>
@@ -421,7 +421,7 @@ export default function NewSalePage() {
                 {cart.map((line) => {
                   const lineTotal = round2(line.price * line.quantity);
                   return (
-                    <div key={line.variantId} className="rounded-xl border border-slate-100 bg-white p-3">
+                    <div key={line.variantId} className="rounded-none border border-slate-100 bg-white p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-bold text-ink">{line.name}</p>
@@ -484,7 +484,7 @@ export default function NewSalePage() {
                   );
                 })}
 
-                <div className="flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3 ring-1 ring-brand-100">
+                <div className="flex items-center justify-between rounded-none bg-brand-50 px-4 py-3 ring-1 ring-brand-100">
                   <span className="text-sm font-semibold text-brand-800">Sale total</span>
                   <span className="text-xl font-bold text-brand-900">{formatINR(total)}</span>
                 </div>
@@ -496,7 +496,7 @@ export default function NewSalePage() {
             {/* Step 3: customer */}
             <section className="card p-4 sm:p-5">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">3</span>
+                <span className="grid h-7 w-7 place-items-center rounded-none bg-brand-700 text-xs font-bold text-white">3</span>
                 <h2 className="text-[15px] font-bold text-ink">Customer & channel</h2>
               </div>
 
@@ -551,7 +551,7 @@ export default function NewSalePage() {
                       type="button"
                       onClick={() => setChannel(opt.value)}
                       className={cn(
-                        'flex min-h-[64px] flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 text-left transition',
+                        'flex min-h-[64px] flex-col items-start justify-center gap-0.5 rounded-none border px-3.5 text-left transition',
                         channel === opt.value
                           ? 'border-brand-700 bg-brand-50 ring-2 ring-brand-200'
                           : 'border-slate-200 bg-white hover:border-brand-300',
@@ -585,7 +585,7 @@ export default function NewSalePage() {
             {/* Step 4: payment */}
             <section className="card p-4 sm:p-5">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">4</span>
+                <span className="grid h-7 w-7 place-items-center rounded-none bg-brand-700 text-xs font-bold text-white">4</span>
                 <h2 className="text-[15px] font-bold text-ink">Payment</h2>
               </div>
 
@@ -633,7 +633,7 @@ export default function NewSalePage() {
                       type="button"
                       onClick={() => removePayment(p.key)}
                       disabled={payments.length <= 1}
-                      className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
+                      className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-none border border-slate-200 bg-white text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
                       aria-label="Remove payment row"
                     >
                       <Trash2 size={16} />
@@ -648,7 +648,7 @@ export default function NewSalePage() {
                 </button>
               )}
 
-              <div className="mt-4 space-y-1.5 rounded-xl bg-slate-50 px-4 py-3 text-sm">
+              <div className="mt-4 space-y-1.5 rounded-none bg-slate-50 px-4 py-3 text-sm">
                 <div className="flex justify-between text-slate-600">
                   <span>Sale total</span>
                   <span className="font-semibold text-ink">{formatINR(total)}</span>

@@ -119,7 +119,7 @@ export function ProductDetailView({
               >
                 <ProductImage src={cover} alt={`${product.name} — ${selectedVariant?.colour ?? ''}`} className="aspect-[4/5] w-full" />
               </button>
-              {product.featured && <span className="badge absolute left-0 top-4 bg-white px-3 py-1.5 text-brand-800 shadow-sm">Featured</span>}
+              {product.featured && <span className="badge absolute left-0 top-4 bg-white px-3 py-1.5 text-brand-800 ">Featured</span>}
               {images.length > 1 && (
                 <>
                   <button
@@ -187,7 +187,7 @@ export function ProductDetailView({
               {selectedVariant ? (
                 selectedVariant.inStock ? (
                   <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span className="h-1.5 w-1.5 rounded-none bg-emerald-500" />
                     {selectedVariant.stockStatus === 'LOW_STOCK' ? 'Limited pieces available' : 'Available'}
                   </span>
                 ) : (
@@ -334,7 +334,7 @@ export function ProductDetailView({
             <button
               type="button"
               onClick={() => setLightbox(false)}
-              className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+              className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 bg-white/10text-white transition hover:bg-white/20"
               aria-label="Close image viewer"
             >
               <X size={20} />
@@ -345,7 +345,7 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={() => stepImage(-1)}
-                className="absolute left-3 z-10 grid h-12 w-12 place-items-center border border-white/20 bg-white/10 text-white transition hover:bg-white/20 sm:left-8"
+                className="absolute left-3 z-10 grid h-12 w-12 place-items-center border border-white/20 bg-white/10text-white transition hover:bg-white/20 sm:left-8"
                 aria-label="Previous image"
               >
                 <ChevronLeft size={24} />
@@ -357,7 +357,7 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={() => stepImage(1)}
-                className="absolute right-3 z-10 grid h-12 w-12 place-items-center border border-white/20 bg-white/10 text-white transition hover:bg-white/20 sm:right-8"
+                className="absolute right-3 z-10 grid h-12 w-12 place-items-center border border-white/20 bg-white/10text-white transition hover:bg-white/20 sm:right-8"
                 aria-label="Next image"
               >
                 <ChevronRight size={24} />

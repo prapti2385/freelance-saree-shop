@@ -29,7 +29,7 @@ function TrackingPicker({
           disabled={disabled}
           onClick={() => onChange(opt.value)}
           className={cn(
-            'rounded-xl border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60',
+            'rounded-none border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60',
             value === opt.value ? 'border-brand-700 bg-brand-50 ring-2 ring-brand-200' : 'border-slate-200 bg-white hover:border-brand-300',
           )}
         >
@@ -121,7 +121,7 @@ export function VariantEditModal({
       <form id="variant-edit-form" onSubmit={onSubmit} className="space-y-4" noValidate>
         {error && <FormError message={error} />}
 
-        <div className="rounded-xl bg-brand-50 px-3.5 py-2.5 text-xs text-brand-800 ring-1 ring-brand-100">
+        <div className="rounded-none bg-brand-50 px-3.5 py-2.5 text-xs text-brand-800 ring-1 ring-brand-100">
           SKU <span className="font-bold">{variant.sku}</span> · Stock is changed only from Stock management.
         </div>
 

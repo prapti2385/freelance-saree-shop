@@ -120,7 +120,7 @@ export function Combobox({
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lift"
+          className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-slate-200 bg-white p-1 "
         >
           {matches.map((opt, i) => (
             <li key={opt} role="option" aria-selected={i === active}>
@@ -130,7 +130,7 @@ export function Combobox({
                 onMouseEnter={() => setActive(i)}
                 onClick={() => pick(opt)}
                 className={cn(
-                  'flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-ink',
+                  'flex w-full items-center rounded-none px-3 py-2.5 text-left text-sm text-ink',
                   i === active ? 'bg-brand-50 text-brand-800' : 'hover:bg-brand-50',
                 )}
               >

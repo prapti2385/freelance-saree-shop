@@ -151,7 +151,7 @@ export default function NewSareePage() {
         {/* Photos */}
         <section className="card p-4 sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+            <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
               <ImageIcon size={17} />
             </span>
             <div>
@@ -164,11 +164,11 @@ export default function NewSareePage() {
             {images.length > 0 && (
               <div className="mb-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-5">
                 {images.map((img, index) => (
-                  <div key={img.key} className="group relative overflow-hidden rounded-xl bg-brand-50 ring-1 ring-brand-100">
+                  <div key={img.key} className="group relative overflow-hidden rounded-none bg-brand-50 ring-1 ring-brand-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={img.preview} alt={`Photo ${index + 1}`} className="aspect-[3/4] w-full object-cover" />
                     {index === 0 && (
-                      <span className="badge absolute left-1.5 top-1.5 bg-brand-700 !px-2 !py-0.5 !text-[9.5px] text-white shadow-sm">
+                      <span className="badge absolute left-1.5 top-1.5 bg-brand-700 !px-2 !py-0.5 !text-[9.5px] text-white ">
                         <Star size={9} /> Cover
                       </span>
                     )}
@@ -177,7 +177,7 @@ export default function NewSareePage() {
                         <button
                           type="button"
                           onClick={() => setCover(img.key)}
-                          className="grid h-8 w-8 place-items-center rounded-lg bg-white/95 text-brand-700 shadow-sm hover:bg-white"
+                          className="grid h-8 w-8 place-items-center rounded-none bg-white/95 text-brand-700  hover:bg-white"
                           aria-label="Set as cover photo"
                           title="Set as cover"
                         >
@@ -187,7 +187,7 @@ export default function NewSareePage() {
                       <button
                         type="button"
                         onClick={() => removeImage(img.key)}
-                        className="ml-auto grid h-8 w-8 place-items-center rounded-lg bg-white/95 text-rose-600 shadow-sm hover:bg-white"
+                        className="ml-auto grid h-8 w-8 place-items-center rounded-none bg-white/95 text-rose-600  hover:bg-white"
                         aria-label="Remove photo"
                       >
                         <Trash2 size={14} />
@@ -204,7 +204,7 @@ export default function NewSareePage() {
         {/* Basic details */}
         <section className="card p-4 sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+            <span className="grid h-9 w-9 place-items-center rounded-none bg-brand-50 text-brand-600 ring-1 ring-brand-100">
               <Layers size={17} />
             </span>
             <div>
@@ -367,11 +367,11 @@ export default function NewSareePage() {
 
           {previewPrice > 0 && (
             <div className="mt-4 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full bg-brand-50 px-3 py-1.5 font-semibold text-brand-800 ring-1 ring-brand-100">
+              <span className="rounded-none bg-brand-50 px-3 py-1.5 font-semibold text-brand-800 ring-1 ring-brand-100">
                 Customer sees: {formatINR(previewPrice)}
               </span>
               {purchasePrice.trim() !== '' && Number.isFinite(previewCost) && previewCost >= 0 && (
-                <span className={cn('rounded-full px-3 py-1.5 font-semibold ring-1', previewPrice - previewCost >= 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-rose-50 text-rose-700 ring-rose-100')}>
+                <span className={cn('rounded-none px-3 py-1.5 font-semibold ring-1', previewPrice - previewCost >= 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-rose-50 text-rose-700 ring-rose-100')}>
                   Expected margin per piece: {formatINR(previewPrice - previewCost)}
                 </span>
               )}
@@ -392,13 +392,13 @@ export default function NewSareePage() {
                   type="button"
                   onClick={() => setTrackingType(opt.value)}
                   className={cn(
-                    'rounded-xl border p-3.5 text-left transition',
+                    'rounded-none border p-3.5 text-left transition',
                     trackingType === opt.value ? 'border-brand-700 bg-brand-50 ring-2 ring-brand-200' : 'border-slate-200 bg-white hover:border-brand-300',
                   )}
                 >
                   <span className="flex items-center gap-2 text-sm font-bold text-ink">
                     <span className={cn('grid h-4 w-4 place-items-center rounded-full border', trackingType === opt.value ? 'border-brand-700' : 'border-slate-300')}>
-                      {trackingType === opt.value && <span className="h-2 w-2 rounded-full bg-brand-700" />}
+                      {trackingType === opt.value && <span className="h-2 w-2 rounded-none bg-brand-700" />}
                     </span>
                     {opt.title}
                   </span>
