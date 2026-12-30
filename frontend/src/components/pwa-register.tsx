@@ -7,11 +7,21 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 };
 
+function isMobileDevice(): boolean {
+  if (typeof window === 'undefined') return false;
+  // Touch-first, small screens only. Desktops and laptops are excluded.
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const narrow = window.matchMedia('(max-width: 768px)').matches;
+  const mobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  return (coarse && narrow) || mobileUa;
+}
+
 export function PwaRegister() {
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    if (!isMobileDevice()) return;
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => undefined);
     }
@@ -23,7 +33,7 @@ export function PwaRegister() {
     return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
 
-  if (hidden || !installEvent) return null;
+  if (hidden || !installEvent || !isMobileDevice()) return null;
 
   return (
     <div className="fixed bottom-3 left-1/2 z-40 -translate-x-1/2">
